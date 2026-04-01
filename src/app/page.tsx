@@ -64,7 +64,7 @@ function MobileTabBar({
   onTabChange: (tab: "form" | "preview") => void;
 }) {
   return (
-    <div className="lg:hidden sticky top-16 z-20 bg-white border-b border-gray-200 flex">
+    <div className="builder-tabs sticky top-16 z-20 bg-white border-b border-gray-200">
       <button
         type="button"
         onClick={() => onTabChange("form")}
@@ -101,11 +101,11 @@ function BuilderLayout() {
       <Header />
       <MobileTabBar activeTab={activeTab} onTabChange={setActiveTab} />
 
-      <main className="flex-1 max-w-[1600px] mx-auto w-full flex flex-col lg:flex-row">
+      <main className="builder-main flex-1 max-w-[1600px] mx-auto w-full flex">
         {/* Form Panel */}
         <section
-          className={`flex-1 lg:max-w-[600px] xl:max-w-[640px] overflow-y-auto p-4 sm:p-6 space-y-4 ${
-            activeTab === "preview" ? "hidden lg:block" : ""
+          className={`builder-form flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 ${
+            activeTab === "preview" ? "builder-form-hidden" : ""
           }`}
           aria-label="CV Form"
         >
@@ -125,8 +125,8 @@ function BuilderLayout() {
 
         {/* Preview Panel */}
         <aside
-          className={`flex-1 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] overflow-y-auto preview-scroll bg-gray-100 border-l border-gray-200 ${
-            activeTab === "form" ? "hidden lg:block" : ""
+          className={`builder-preview flex-1 overflow-y-auto preview-scroll bg-gray-100 border-l border-gray-200 ${
+            activeTab === "preview" ? "!block" : ""
           }`}
           aria-label="CV Preview"
         >
