@@ -17,16 +17,17 @@ export function TemplatePicker() {
   const current = cvData.templateId;
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+    <div data-testid="template-picker" className="rounded-xl border border-gray-200 bg-white overflow-hidden">
       <button
         type="button"
+        data-testid="template-picker-header"
         className="w-full flex items-center gap-2 px-4 py-3 text-left"
         aria-expanded="true"
       >
         <Layout size={16} className="text-gray-500" />
         <span className="text-sm font-semibold text-gray-900">Template</span>
       </button>
-      <div className="px-4 pb-4 grid grid-cols-2 gap-2">
+      <div data-testid="template-picker-grid" className="px-4 pb-4 grid grid-cols-2 gap-2">
         {TEMPLATES.map((t) => {
           const isActive = current === t.id;
           const hint = STYLE_HINTS[t.id];
@@ -34,6 +35,7 @@ export function TemplatePicker() {
             <button
               key={t.id}
               type="button"
+              data-testid={`template-option-${t.id}`}
               onClick={() => dispatch({ type: "SET_TEMPLATE", payload: t.id })}
               className={`group relative flex flex-col items-center rounded-lg border-2 p-3 transition-all text-center ${
                 isActive

@@ -31,7 +31,7 @@ export function CVPreview() {
 
   if (!hasContent(cvData)) {
     return (
-      <div className="flex items-center justify-center h-full text-gray-400 text-sm text-center p-8">
+      <div data-testid="preview-empty-state" className="flex items-center justify-center h-full text-gray-400 text-sm text-center p-8">
         <div>
           <p className="text-lg font-medium text-gray-300 mb-2">
             Your CV preview will appear here

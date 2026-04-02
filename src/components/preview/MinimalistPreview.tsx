@@ -13,38 +13,39 @@ export function MinimalistPreview({ data }: { data: CVData }) {
 
   return (
     <div
+      data-testid="cv-preview-minimalist"
       className="bg-white text-black font-[Helvetica,Arial,sans-serif] p-8 sm:p-12 text-[11px] leading-[1.6] min-h-[297mm] w-full"
       style={{ maxWidth: "210mm" }}
     >
-      <header className="text-center mb-8">
+      <header data-testid="preview-header" className="text-center mb-8">
         {personalInfo.fullName && (
-          <h1 className="text-[20px] font-normal uppercase tracking-[0.2em] text-gray-800">
+          <h1 data-testid="preview-name" className="text-[20px] font-normal uppercase tracking-[0.2em] text-gray-800">
             {personalInfo.fullName}
           </h1>
         )}
         {contactParts.length > 0 && (
-          <p className="text-[9px] text-gray-400 mt-2 tracking-wide">
+          <p data-testid="preview-contact" className="text-[9px] text-gray-400 mt-2 tracking-wide">
             {contactParts.join("     ")}
           </p>
         )}
       </header>
 
       {summary && (
-        <section className="mb-6">
+        <section data-testid="preview-section-summary" className="mb-6">
           <h2 className="text-[11px] uppercase tracking-[0.15em] text-gray-400 mb-3">
             Profile
           </h2>
-          <p className="text-gray-600 whitespace-pre-line">{summary}</p>
+          <p data-testid="preview-summary-text" className="text-gray-600 whitespace-pre-line">{summary}</p>
         </section>
       )}
 
       {experiences.length > 0 && (
-        <section className="mb-6">
+        <section data-testid="preview-section-experience" className="mb-6">
           <h2 className="text-[11px] uppercase tracking-[0.15em] text-gray-400 mb-3">
             Experience
           </h2>
           {experiences.map((exp) => (
-            <div key={exp.id} className="mb-4 last:mb-0">
+            <div key={exp.id} data-testid={`preview-experience-${exp.id}`} className="mb-4 last:mb-0">
               <div className="flex justify-between items-baseline">
                 <h3 className="text-[12px] font-medium text-gray-800">
                   {exp.jobTitle || "Untitled Position"}
@@ -75,12 +76,12 @@ export function MinimalistPreview({ data }: { data: CVData }) {
       )}
 
       {education.length > 0 && (
-        <section className="mb-6">
+        <section data-testid="preview-section-education" className="mb-6">
           <h2 className="text-[11px] uppercase tracking-[0.15em] text-gray-400 mb-3">
             Education
           </h2>
           {education.map((edu) => (
-            <div key={edu.id} className="mb-3 last:mb-0">
+            <div key={edu.id} data-testid={`preview-education-${edu.id}`} className="mb-3 last:mb-0">
               <div className="flex justify-between items-baseline">
                 <h3 className="text-[12px] font-medium text-gray-800">
                   {edu.degree || "Untitled Degree"}
@@ -101,7 +102,7 @@ export function MinimalistPreview({ data }: { data: CVData }) {
       )}
 
       {skills.length > 0 && (
-        <section className="mb-6">
+        <section data-testid="preview-section-skills" className="mb-6">
           <h2 className="text-[11px] uppercase tracking-[0.15em] text-gray-400 mb-3">
             Skills
           </h2>
@@ -110,7 +111,7 @@ export function MinimalistPreview({ data }: { data: CVData }) {
       )}
 
       {languages.length > 0 && languages.some((l) => l.name.trim()) && (
-        <section>
+        <section data-testid="preview-section-languages">
           <h2 className="text-[11px] uppercase tracking-[0.15em] text-gray-400 mb-3">
             Languages
           </h2>

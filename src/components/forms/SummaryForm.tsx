@@ -11,9 +11,10 @@ export function SummaryForm() {
   const { cvData, dispatch } = useCVContext();
 
   return (
-    <FormSection title="Professional Summary" icon={<FileText size={18} />}>
+    <FormSection title="Professional Summary" icon={<FileText size={18} />} testId="summary">
       <Textarea
         label="Summary"
+        name="summary"
         placeholder="Experienced software engineer with 5+ years in full-stack development, specializing in React and Node.js. Proven track record of delivering scalable applications..."
         value={cvData.summary}
         onChange={(e) =>

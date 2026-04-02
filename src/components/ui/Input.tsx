@@ -22,12 +22,14 @@ export function Input({ label, error, hint, className, ...props }: InputProps) {
     <div className={className}>
       <label
         htmlFor={inputId}
+        data-testid={props.name ? `label-${props.name}` : undefined}
         className="block text-sm font-medium text-gray-700 mb-1"
       >
         {label}
         {props.required && <span className="text-red-500 ml-0.5">*</span>}
       </label>
       <input
+        data-testid={props.name ? `input-${props.name}` : undefined}
         {...props}
         id={inputId}
         aria-invalid={error ? "true" : undefined}
@@ -41,12 +43,21 @@ export function Input({ label, error, hint, className, ...props }: InputProps) {
         `}
       />
       {hint && !error && (
-        <p id={hintId} className="mt-1 text-xs text-gray-500">
+        <p
+          id={hintId}
+          data-testid={props.name ? `hint-${props.name}` : undefined}
+          className="mt-1 text-xs text-gray-500"
+        >
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="mt-1 text-xs text-red-600">
+        <p
+          id={errorId}
+          data-testid={props.name ? `error-${props.name}` : undefined}
+          role="alert"
+          className="mt-1 text-xs text-red-600"
+        >
           {error}
         </p>
       )}

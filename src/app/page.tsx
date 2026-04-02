@@ -18,27 +18,28 @@ function Header() {
   const { handleClearAll } = useCVContext();
 
   return (
-    <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-200">
+    <header data-testid="app-header" className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-200">
       <div className="max-w-[1600px] mx-auto flex items-center justify-between px-4 sm:px-6 h-16">
-        <div className="flex items-center gap-2.5">
+        <div data-testid="header-logo" className="flex items-center gap-2.5">
           <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white">
             <FileText size={18} />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-gray-900 leading-tight">
+            <h1 data-testid="header-title" className="text-lg font-bold text-gray-900 leading-tight">
               CV Builder
             </h1>
-            <p className="text-[11px] text-gray-500 leading-none hidden sm:block">
+            <p data-testid="header-subtitle" className="text-[11px] text-gray-500 leading-none hidden sm:block">
               ATS-Friendly Resume Generator
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div data-testid="header-actions" className="flex items-center gap-1 sm:gap-2">
           <ImportButton />
           <ExportButton />
           <div className="w-px h-6 bg-gray-200 mx-1 hidden sm:block" />
           <button
             type="button"
+            data-testid="btn-clear-all"
             onClick={() => {
               if (window.confirm("Are you sure you want to clear all data? This action cannot be undone.")) {
                 handleClearAll();
@@ -64,9 +65,10 @@ function MobileTabBar({
   onTabChange: (tab: "form" | "preview") => void;
 }) {
   return (
-    <div className="builder-tabs sticky top-16 z-20 bg-white border-b border-gray-200">
+    <div data-testid="mobile-tab-bar" className="builder-tabs sticky top-16 z-20 bg-white border-b border-gray-200">
       <button
         type="button"
+        data-testid="tab-edit"
         onClick={() => onTabChange("form")}
         className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium transition-colors ${
           activeTab === "form"
@@ -79,6 +81,7 @@ function MobileTabBar({
       </button>
       <button
         type="button"
+        data-testid="tab-preview"
         onClick={() => onTabChange("preview")}
         className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium transition-colors ${
           activeTab === "preview"
@@ -101,9 +104,10 @@ function BuilderLayout() {
       <Header />
       <MobileTabBar activeTab={activeTab} onTabChange={setActiveTab} />
 
-      <main className="builder-main flex-1 max-w-[1600px] mx-auto w-full flex">
+      <main data-testid="builder-main" className="builder-main flex-1 max-w-[1600px] mx-auto w-full flex">
         {/* Form Panel */}
         <section
+          data-testid="form-panel"
           className={`builder-form flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 ${
             activeTab === "preview" ? "builder-form-hidden" : ""
           }`}
@@ -116,8 +120,8 @@ function BuilderLayout() {
           <EducationForm />
           <SkillsForm />
 
-          <div className="py-4 text-center">
-            <p className="text-xs text-gray-400">
+          <div data-testid="privacy-note" className="py-4 text-center">
+            <p data-testid="privacy-note-text" className="text-xs text-gray-400">
               Your data is saved automatically in your browser. No data is sent to any server.
             </p>
           </div>
@@ -125,13 +129,14 @@ function BuilderLayout() {
 
         {/* Preview Panel */}
         <aside
+          data-testid="preview-panel"
           className={`builder-preview flex-1 overflow-y-auto preview-scroll bg-gray-100 border-l border-gray-200 ${
             activeTab === "preview" ? "!block" : ""
           }`}
           aria-label="CV Preview"
         >
           <div className="p-4 sm:p-6 lg:p-8 flex justify-center">
-            <div className="cv-paper w-full max-w-[210mm] bg-white rounded-sm">
+            <div data-testid="cv-paper" className="cv-paper w-full max-w-[210mm] bg-white rounded-sm">
               <CVPreview />
             </div>
           </div>

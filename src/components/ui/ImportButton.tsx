@@ -54,7 +54,7 @@ export function ImportButton() {
   );
 
   return (
-    <div className="relative">
+    <div data-testid="import-button-wrapper" className="relative">
       <input
         ref={inputRef}
         type="file"
@@ -66,6 +66,7 @@ export function ImportButton() {
       />
       <button
         type="button"
+        data-testid="btn-import"
         onClick={handleClick}
         className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors"
         aria-label="Import CV data from JSON file"
@@ -76,6 +77,7 @@ export function ImportButton() {
       {error && (
         <div
           role="alert"
+          data-testid="import-error-alert"
           className="absolute right-0 top-full mt-2 flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 shadow-md whitespace-nowrap z-50"
         >
           <AlertCircle size={14} className="shrink-0" />

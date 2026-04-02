@@ -13,40 +13,41 @@ export function ExecutivePreview({ data }: { data: CVData }) {
 
   return (
     <div
+      data-testid="cv-preview-executive"
       className="bg-white text-black font-[Georgia,serif] p-8 sm:p-10 text-[11px] leading-[1.4] min-h-[297mm] w-full"
       style={{ maxWidth: "210mm" }}
     >
-      <header className="text-center mb-5 pb-4">
+      <header data-testid="preview-header" className="text-center mb-5 pb-4">
         {personalInfo.fullName && (
           <div className="bg-gray-50 py-3 px-6 -mx-8 sm:-mx-10">
-            <h1 className="text-[26px] font-bold text-gray-900 tracking-wide">
+            <h1 data-testid="preview-name" className="text-[26px] font-bold text-gray-900 tracking-wide">
               {personalInfo.fullName}
             </h1>
           </div>
         )}
         {contactParts.length > 0 && (
-          <p className="text-[10px] text-gray-600 mt-3">
+          <p data-testid="preview-contact" className="text-[10px] text-gray-600 mt-3">
             {contactParts.join("  |  ")}
           </p>
         )}
       </header>
 
       {summary && (
-        <section className="mb-4">
+        <section data-testid="preview-section-summary" className="mb-4">
           <h2 className="text-[14px] font-bold uppercase text-gray-900 border-b-2 border-gray-800 pb-1 mb-2">
             Professional Summary
           </h2>
-          <p className="text-gray-700 whitespace-pre-line">{summary}</p>
+          <p data-testid="preview-summary-text" className="text-gray-700 whitespace-pre-line">{summary}</p>
         </section>
       )}
 
       {experiences.length > 0 && (
-        <section className="mb-4">
+        <section data-testid="preview-section-experience" className="mb-4">
           <h2 className="text-[14px] font-bold uppercase text-gray-900 border-b-2 border-gray-800 pb-1 mb-2">
             Work Experience
           </h2>
           {experiences.map((exp) => (
-            <div key={exp.id} className="mb-3 last:mb-0">
+            <div key={exp.id} data-testid={`preview-experience-${exp.id}`} className="mb-3 last:mb-0">
               <div className="flex justify-between items-baseline">
                 <h3 className="text-[12px] font-bold text-gray-900">
                   {exp.jobTitle || "Untitled Position"}
@@ -77,12 +78,12 @@ export function ExecutivePreview({ data }: { data: CVData }) {
       )}
 
       {education.length > 0 && (
-        <section className="mb-4">
+        <section data-testid="preview-section-education" className="mb-4">
           <h2 className="text-[14px] font-bold uppercase text-gray-900 border-b-2 border-gray-800 pb-1 mb-2">
             Education
           </h2>
           {education.map((edu) => (
-            <div key={edu.id} className="mb-2 last:mb-0">
+            <div key={edu.id} data-testid={`preview-education-${edu.id}`} className="mb-2 last:mb-0">
               <div className="flex justify-between items-baseline">
                 <h3 className="text-[12px] font-bold text-gray-900">
                   {edu.degree || "Untitled Degree"}
@@ -103,7 +104,7 @@ export function ExecutivePreview({ data }: { data: CVData }) {
       )}
 
       {skills.length > 0 && (
-        <section className="mb-4">
+        <section data-testid="preview-section-skills" className="mb-4">
           <h2 className="text-[14px] font-bold uppercase text-gray-900 border-b-2 border-gray-800 pb-1 mb-2">
             Skills
           </h2>
@@ -112,7 +113,7 @@ export function ExecutivePreview({ data }: { data: CVData }) {
       )}
 
       {languages.length > 0 && languages.some((l) => l.name.trim()) && (
-        <section>
+        <section data-testid="preview-section-languages">
           <h2 className="text-[14px] font-bold uppercase text-gray-900 border-b-2 border-gray-800 pb-1 mb-2">
             Languages
           </h2>

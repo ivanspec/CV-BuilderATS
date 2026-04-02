@@ -24,6 +24,7 @@ export function ExportButton() {
   return (
     <button
       type="button"
+      data-testid="btn-export"
       onClick={handleExport}
       disabled={!hasContent}
       className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"

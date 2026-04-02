@@ -28,6 +28,7 @@ export function Textarea({
       <div className="flex items-center justify-between mb-1">
         <label
           htmlFor={textareaId}
+          data-testid={props.name ? `label-${props.name}` : undefined}
           className="block text-sm font-medium text-gray-700"
         >
           {label}
@@ -35,6 +36,7 @@ export function Textarea({
         </label>
         {charCount && (
           <span
+            data-testid={props.name ? `char-count-${props.name}` : "char-count"}
             className={`text-xs ${isOverLimit ? "text-red-600 font-medium" : "text-gray-400"}`}
           >
             {charCount.current}/{charCount.max}
@@ -42,6 +44,7 @@ export function Textarea({
         )}
       </div>
       <textarea
+        data-testid={props.name ? `textarea-${props.name}` : undefined}
         {...props}
         id={textareaId}
         aria-invalid={error ? "true" : undefined}
@@ -54,7 +57,12 @@ export function Textarea({
         `}
       />
       {error && (
-        <p id={errorId} role="alert" className="mt-1 text-xs text-red-600">
+        <p
+          id={errorId}
+          data-testid={props.name ? `error-${props.name}` : undefined}
+          role="alert"
+          className="mt-1 text-xs text-red-600"
+        >
           {error}
         </p>
       )}

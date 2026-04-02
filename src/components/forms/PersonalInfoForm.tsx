@@ -64,7 +64,7 @@ export function PersonalInfoForm() {
   }
 
   return (
-    <FormSection title="Personal Information" icon={<User size={18} />}>
+    <FormSection title="Personal Information" icon={<User size={18} />} testId="personal-info">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
           label="Full Name"

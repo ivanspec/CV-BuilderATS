@@ -53,9 +53,10 @@ export function PDFDownloadButton() {
   }, [cvData, fullName, isDisabled, isGenerating]);
 
   return (
-    <div className="relative">
+    <div data-testid="pdf-download-wrapper" className="relative">
       <button
         type="button"
+        data-testid="btn-download-pdf"
         onClick={handleDownload}
         disabled={isDisabled || isGenerating}
         className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
@@ -71,6 +72,7 @@ export function PDFDownloadButton() {
       {error && (
         <div
           role="alert"
+          data-testid="pdf-error-alert"
           className="absolute right-0 top-full mt-2 flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 shadow-md whitespace-nowrap z-50"
         >
           <AlertCircle size={14} className="shrink-0" />

@@ -44,12 +44,16 @@ function ExperienceEntry({
   }
 
   return (
-    <div className="relative border border-gray-200 rounded-lg p-4 space-y-4 bg-gray-50/50">
+    <div
+      data-testid={`experience-entry-${experience.id}`}
+      className="relative border border-gray-200 rounded-lg p-4 space-y-4 bg-gray-50/50"
+    >
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
             label="Job Title"
             name="jobTitle"
+            data-testid={`input-experience-${experience.id}-jobTitle`}
             placeholder="Software Engineer"
             value={experience.jobTitle}
             onChange={handleChange}
@@ -58,6 +62,7 @@ function ExperienceEntry({
           <Input
             label="Company"
             name="company"
+            data-testid={`input-experience-${experience.id}-company`}
             placeholder="Acme Corp"
             value={experience.company}
             onChange={handleChange}
@@ -66,6 +71,7 @@ function ExperienceEntry({
           <Input
             label="Start Date"
             name="startDate"
+            data-testid={`input-experience-${experience.id}-startDate`}
             type="month"
             value={experience.startDate}
             onChange={handleChange}
@@ -75,15 +81,20 @@ function ExperienceEntry({
             <Input
               label="End Date"
               name="endDate"
+              data-testid={`input-experience-${experience.id}-endDate`}
               type="month"
               value={experience.currentlyWorking ? "" : experience.endDate}
               onChange={handleChange}
               disabled={experience.currentlyWorking}
             />
-            <label className="flex items-center gap-2 mt-2 cursor-pointer">
+            <label
+              data-testid={`label-experience-${experience.id}-currentlyWorking`}
+              className="flex items-center gap-2 mt-2 cursor-pointer"
+            >
               <input
                 type="checkbox"
                 name="currentlyWorking"
+                data-testid={`input-experience-${experience.id}-currentlyWorking`}
                 checked={experience.currentlyWorking}
                 onChange={handleChange}
                 className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
@@ -94,6 +105,7 @@ function ExperienceEntry({
         </div>
         <button
           type="button"
+          data-testid={`btn-remove-experience-${experience.id}`}
           onClick={onRemove}
           className="p-1.5 rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
           aria-label={`Remove ${experience.jobTitle || "experience"}`}
@@ -103,12 +115,18 @@ function ExperienceEntry({
       </div>
 
       <div className="space-y-2">
-        <p className="text-sm font-medium text-gray-700">Achievements / Responsibilities</p>
+        <p
+          data-testid={`achievements-label-${experience.id}`}
+          className="text-sm font-medium text-gray-700"
+        >
+          Achievements / Responsibilities
+        </p>
         {experience.achievements.map((achievement, idx) => (
           <div key={idx} className="flex items-center gap-2">
             <span className="text-gray-300 text-sm">•</span>
             <input
               type="text"
+              data-testid={`input-experience-${experience.id}-achievement-${idx}`}
               value={achievement}
               onChange={(e) => handleAchievementChange(idx, e.target.value)}
               placeholder="Led a team of 5 engineers to deliver..."
@@ -118,6 +136,7 @@ function ExperienceEntry({
             {experience.achievements.length > 1 && (
               <button
                 type="button"
+                data-testid={`btn-remove-achievement-${experience.id}-${idx}`}
                 onClick={() => handleRemoveAchievement(idx)}
                 className="p-1 rounded text-gray-400 hover:text-red-500 transition-colors"
                 aria-label={`Remove achievement ${idx + 1}`}
@@ -129,6 +148,7 @@ function ExperienceEntry({
         ))}
         <button
           type="button"
+          data-testid={`btn-add-achievement-${experience.id}`}
           onClick={handleAddAchievement}
           className="text-xs text-blue-600 hover:text-blue-800 font-medium transition-colors"
         >
@@ -146,6 +166,7 @@ export function ExperienceForm() {
     <FormSection
       title="Work Experience"
       icon={<Briefcase size={18} />}
+      testId="experience"
       badge={cvData.experiences.length > 0 ? `${cvData.experiences.length}` : undefined}
     >
       <div className="space-y-4">
@@ -166,6 +187,7 @@ export function ExperienceForm() {
         ))}
         <button
           type="button"
+          data-testid="btn-add-experience"
           onClick={() => dispatch({ type: "ADD_EXPERIENCE" })}
           className="flex items-center gap-2 w-full justify-center rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm font-medium text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
         >

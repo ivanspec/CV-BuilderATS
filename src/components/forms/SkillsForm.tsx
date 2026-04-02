@@ -24,9 +24,10 @@ function LanguageEntry({
   onRemove: () => void;
 }) {
   return (
-    <div className="flex items-center gap-2">
+    <div data-testid={`language-entry-${language.id}`} className="flex items-center gap-2">
       <input
         type="text"
+        data-testid={`input-language-${language.id}-name`}
         value={language.name}
         onChange={(e) => onUpdate({ name: e.target.value })}
         placeholder="English"
@@ -34,6 +35,7 @@ function LanguageEntry({
         aria-label="Language name"
       />
       <select
+        data-testid={`select-language-${language.id}-proficiency`}
         value={language.proficiency}
         onChange={(e) =>
           onUpdate({ proficiency: e.target.value as LanguageProficiency })
@@ -49,6 +51,7 @@ function LanguageEntry({
       </select>
       <button
         type="button"
+        data-testid={`btn-remove-language-${language.id}`}
         onClick={onRemove}
         className="p-1.5 rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
         aria-label={`Remove ${language.name || "language"}`}
@@ -82,16 +85,22 @@ export function SkillsForm() {
       <FormSection
         title="Skills"
         icon={<Wrench size={18} />}
+        testId="skills"
         badge={cvData.skills.length > 0 ? `${cvData.skills.length}` : undefined}
       >
         <div>
-          <label htmlFor="skill-input" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="skill-input"
+            data-testid="label-skill-input"
+            className="block text-sm font-medium text-gray-700 mb-1"
+          >
             Add a skill
           </label>
           <div className="flex gap-2">
             <input
               id="skill-input"
               type="text"
+              data-testid="input-skill"
               value={skillInput}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setSkillInput(e.target.value)
@@ -102,6 +111,7 @@ export function SkillsForm() {
             />
             <button
               type="button"
+              data-testid="btn-add-skill"
               onClick={handleAddSkill}
               disabled={!skillInput.trim()}
               className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
@@ -113,16 +123,23 @@ export function SkillsForm() {
         </div>
 
         {cvData.skills.length > 0 && (
-          <div className="flex flex-wrap gap-2" role="list" aria-label="Added skills">
+          <div
+            data-testid="skills-list"
+            className="flex flex-wrap gap-2"
+            role="list"
+            aria-label="Added skills"
+          >
             {cvData.skills.map((skill) => (
               <span
                 key={skill}
+                data-testid={`skill-tag-${skill}`}
                 role="listitem"
                 className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-sm text-blue-700 border border-blue-200"
               >
                 {skill}
                 <button
                   type="button"
+                  data-testid={`btn-remove-skill-${skill}`}
                   onClick={() =>
                     dispatch({ type: "REMOVE_SKILL", payload: skill })
                   }
@@ -140,6 +157,7 @@ export function SkillsForm() {
       <FormSection
         title="Languages"
         icon={<Languages size={18} />}
+        testId="languages"
         defaultOpen={cvData.languages.length > 0}
         badge={cvData.languages.length > 0 ? `${cvData.languages.length}` : undefined}
       >
@@ -161,6 +179,7 @@ export function SkillsForm() {
           ))}
           <button
             type="button"
+            data-testid="btn-add-language"
             onClick={() => dispatch({ type: "ADD_LANGUAGE" })}
             className="flex items-center gap-2 w-full justify-center rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm font-medium text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
           >
