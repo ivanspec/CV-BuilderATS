@@ -29,15 +29,16 @@ const s = StyleSheet.create({
   nameBand: {
     backgroundColor: "#F9FAFB",
     marginHorizontal: -40,
-    paddingVertical: 10,
+    paddingVertical: 15,
     paddingHorizontal: 40,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   name: {
     fontSize: 24,
     fontFamily: "Times-Bold",
     textAlign: "center",
     letterSpacing: 1,
+    marginBottom: 4,
   },
   jobTitle: {
     fontSize: 11,
@@ -46,7 +47,8 @@ const s = StyleSheet.create({
     textTransform: "uppercase",
     letterSpacing: 2,
     color: "#4B5563",
-    marginTop: 2,
+    marginTop: 12,
+    marginBottom: 2,
   },
   contactRow: {
     flexDirection: "row",
@@ -65,6 +67,7 @@ const s = StyleSheet.create({
     fontSize: 8.5,
     fontFamily: "Times-Italic",
     color: "#444",
+    marginTop: 1, // Offset for Times font alignment
   },
   sectionTitle: {
     fontSize: 13,

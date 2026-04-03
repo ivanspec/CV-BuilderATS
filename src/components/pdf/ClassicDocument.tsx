@@ -32,7 +32,7 @@ const s = StyleSheet.create({
     textAlign: "center",
     textTransform: "uppercase",
     letterSpacing: 1.5,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   jobTitle: {
     fontSize: 10,
@@ -40,7 +40,7 @@ const s = StyleSheet.create({
     textTransform: "uppercase",
     letterSpacing: 2,
     color: "#666",
-    marginBottom: 8,
+    marginBottom: 24
   },
   contactRow: {
     flexDirection: "row",
@@ -57,6 +57,7 @@ const s = StyleSheet.create({
   contactText: {
     fontSize: 8,
     color: "#555",
+    marginTop: 1, // Align with icon
   },
   headerDivider: {
     borderBottomWidth: 1,

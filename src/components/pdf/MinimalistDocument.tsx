@@ -40,7 +40,7 @@ const s = StyleSheet.create({
     textTransform: "uppercase",
     letterSpacing: 2.5,
     color: "#6B7280",
-    marginBottom: 8,
+    marginBottom: 20
   },
   contactRow: {
     flexDirection: "row",
@@ -58,6 +58,7 @@ const s = StyleSheet.create({
     fontSize: 7.5,
     color: "#9CA3AF",
     letterSpacing: 0.5,
+    marginTop: 1, // Vertical alignment fix
   },
   sectionTitle: {
     fontSize: 9,
