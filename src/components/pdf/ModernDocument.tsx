@@ -38,14 +38,15 @@ const s = StyleSheet.create({
     flex: 1,
   },
   name: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "bold",
     color: "#000",
+    marginBottom: 4,
   },
   jobTitle: {
     fontSize: 13,
     color: "#444",
-    marginTop: 2,
+    marginTop: 10
   },
   accentLine: {
     width: 36,
@@ -65,6 +66,7 @@ const s = StyleSheet.create({
   contactText: {
     fontSize: 9,
     color: "#444",
+    marginTop: 1, // Slight offset to align with icon
   },
   sectionTitle: {
     fontSize: 12,
@@ -128,28 +130,28 @@ export function ModernDocument({ data }: { data: CVData }) {
           <View style={s.headerRight}>
             {personalInfo.phone && (
               <View style={s.contactItem}>
+                <PdfPhoneIcon size={9} color="#000" />
                 <Text style={s.contactText}>{personalInfo.phone}</Text>
-                <PdfPhoneIcon size={10} color="#000" />
               </View>
             )}
             {personalInfo.email && (
               <View style={s.contactItem}>
+                <PdfMailIcon size={9} color="#000" />
                 <Text style={s.contactText}>{personalInfo.email}</Text>
-                <PdfMailIcon size={10} color="#000" />
               </View>
             )}
             {personalInfo.linkedin && (
               <View style={s.contactItem}>
+                <PdfLinkedInIcon size={9} color="#000" />
                 <Text style={s.contactText}>
                   {personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "")}
                 </Text>
-                <PdfLinkedInIcon size={10} color="#000" />
               </View>
             )}
             {personalInfo.location && (
               <View style={s.contactItem}>
+                <PdfMapPinIcon size={9} color="#000" />
                 <Text style={s.contactText}>{personalInfo.location}</Text>
-                <PdfMapPinIcon size={10} color="#000" />
               </View>
             )}
           </View>
