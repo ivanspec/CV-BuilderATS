@@ -22,8 +22,13 @@ export function MinimalistPreview({ data }: { data: CVData }) {
             {personalInfo.fullName}
           </h1>
         )}
+        {personalInfo.jobTitle && (
+          <p className="text-[12px] text-gray-500 mt-1 uppercase tracking-widest font-light">
+            {personalInfo.jobTitle}
+          </p>
+        )}
         {contactParts.length > 0 && (
-          <p className="text-[9px] text-gray-400 mt-2 tracking-wide">
+          <p className="text-[9px] text-gray-400 mt-3 tracking-wide">
             {contactParts.join("     ")}
           </p>
         )}

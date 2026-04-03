@@ -1,5 +1,6 @@
 export interface PersonalInfo {
   fullName: string;
+  jobTitle: string;
   email: string;
   phone: string;
   location: string;
@@ -65,6 +66,7 @@ export interface ExportPayload {
 
 export const EMPTY_PERSONAL_INFO: PersonalInfo = {
   fullName: "",
+  jobTitle: "",
   email: "",
   phone: "",
   location: "",
