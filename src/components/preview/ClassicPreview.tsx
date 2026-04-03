@@ -78,13 +78,14 @@ export function ClassicPreview({ data }: { data: CVData }) {
               {exp.company && (
                 <p className="text-[11px] text-gray-700 italic">{exp.company}</p>
               )}
-              {exp.achievements.some((a) => a.trim()) && (
+              {String(exp.achievements || "").trim() && (
                 <ul className="mt-1 space-y-0.5 pl-4 list-disc">
                   {exp.achievements
+                    .split("\n")
                     .filter((a) => a.trim())
                     .map((achievement, idx) => (
                       <li key={idx} className="text-gray-800">
-                        {achievement}
+                        {achievement.trim()}
                       </li>
                     ))}
                 </ul>

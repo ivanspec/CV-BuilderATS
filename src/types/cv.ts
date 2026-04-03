@@ -14,7 +14,7 @@ export interface Experience {
   startDate: string;
   endDate: string;
   currentlyWorking: boolean;
-  achievements: string[];
+  achievements: string;
 }
 
 export interface Education {
@@ -91,7 +91,7 @@ export function createExperience(): Experience {
     startDate: "",
     endDate: "",
     currentlyWorking: false,
-    achievements: [""],
+    achievements: "",
   };
 }
 

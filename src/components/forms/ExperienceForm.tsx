@@ -28,20 +28,6 @@ function ExperienceEntry({
     }
   }
 
-  function handleAchievementChange(index: number, value: string) {
-    const next = [...experience.achievements];
-    next[index] = value;
-    onUpdate({ achievements: next });
-  }
-
-  function handleAddAchievement() {
-    onUpdate({ achievements: [...experience.achievements, ""] });
-  }
-
-  function handleRemoveAchievement(index: number) {
-    const next = experience.achievements.filter((_, i) => i !== index);
-    onUpdate({ achievements: next.length === 0 ? [""] : next });
-  }
 
   return (
     <div className="relative border border-gray-200 rounded-lg p-4 space-y-4 bg-gray-50/50">
@@ -103,37 +89,20 @@ function ExperienceEntry({
       </div>
 
       <div className="space-y-2">
-        <p className="text-sm font-medium text-gray-700">Achievements / Responsibilities</p>
-        {experience.achievements.map((achievement, idx) => (
-          <div key={idx} className="flex items-center gap-2">
-            <span className="text-gray-300 text-sm">•</span>
-            <input
-              type="text"
-              value={achievement}
-              onChange={(e) => handleAchievementChange(idx, e.target.value)}
-              placeholder="Led a team of 5 engineers to deliver..."
-              className="flex-1 rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              aria-label={`Achievement ${idx + 1}`}
-            />
-            {experience.achievements.length > 1 && (
-              <button
-                type="button"
-                onClick={() => handleRemoveAchievement(idx)}
-                className="p-1 rounded text-gray-400 hover:text-red-500 transition-colors"
-                aria-label={`Remove achievement ${idx + 1}`}
-              >
-                <Trash2 size={14} />
-              </button>
-            )}
-          </div>
-        ))}
-        <button
-          type="button"
-          onClick={handleAddAchievement}
-          className="text-xs text-blue-600 hover:text-blue-800 font-medium transition-colors"
-        >
-          + Add bullet point
-        </button>
+        <label className="text-sm font-medium text-gray-700 block">
+          Achievements / Responsibilities
+        </label>
+        <textarea
+          name="achievements"
+          value={experience.achievements}
+          onChange={(e) => onUpdate({ achievements: e.target.value })}
+          placeholder="Led a team of 5 engineers to deliver...&#10;Reduced latency by 40%...&#10;Mentored 3 junior developers..."
+          rows={4}
+          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-sans leading-relaxed"
+        />
+        <p className="text-[10px] text-gray-500 italic">
+          Tip: Each new line will be shown as a bullet point in the preview.
+        </p>
       </div>
     </div>
   );

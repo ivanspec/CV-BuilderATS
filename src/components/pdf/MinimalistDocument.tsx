@@ -100,31 +100,21 @@ export function MinimalistDocument({ data }: { data: CVData }) {
           <Text style={s.jobTitle}>{personalInfo.jobTitle}</Text>
         )}
         <View style={s.contactRow}>
-          {personalInfo.phone && (
-            <View style={s.contactItem}>
-              <PdfPhoneIcon size={8} color="#9CA3AF" />
-              <Text style={s.contactText}>{personalInfo.phone}</Text>
-            </View>
-          )}
-          {personalInfo.email && (
-            <View style={s.contactItem}>
-              <PdfMailIcon size={8} color="#9CA3AF" />
-              <Text style={s.contactText}>{personalInfo.email}</Text>
-            </View>
-          )}
-          {personalInfo.linkedin && (
-            <View style={s.contactItem}>
-              <PdfLinkedInIcon size={8} color="#9CA3AF" />
-              <Text style={s.contactText}>
-                {personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "")}
-              </Text>
-            </View>
-          )}
-          {personalInfo.location && (
-            <View style={s.contactItem}>
-              <PdfMapPinIcon size={8} color="#9CA3AF" />
-              <Text style={s.contactText}>{personalInfo.location}</Text>
-            </View>
+          {[
+            { icon: PdfPhoneIcon, text: personalInfo.phone },
+            { icon: PdfMailIcon, text: personalInfo.email },
+            { 
+              icon: PdfLinkedInIcon, 
+              text: personalInfo.linkedin?.replace(/^https?:\/\/(www\.)?/, "") 
+            },
+            { icon: PdfMapPinIcon, text: personalInfo.location },
+          ].map(({ icon: Icon, text }, i) => 
+            text ? (
+              <View key={i} style={s.contactItem}>
+                <Icon size={8} color="#9CA3AF" />
+                <Text style={s.contactText}>{text}</Text>
+              </View>
+            ) : null
           )}
         </View>
 
@@ -162,11 +152,12 @@ export function MinimalistDocument({ data }: { data: CVData }) {
                   <Text style={s.entrySubtitle}>{exp.company}</Text>
                 )}
                 {exp.achievements
+                  .split("\n")
                   .filter((a) => a.trim())
                   .map((a, i) => (
                     <View key={i} style={s.bulletRow}>
                       <Text style={s.bullet}>•</Text>
-                      <Text style={s.bulletText}>{a}</Text>
+                      <Text style={s.bulletText}>{a.trim()}</Text>
                     </View>
                   ))}
               </View>

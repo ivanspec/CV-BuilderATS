@@ -84,13 +84,14 @@ export function ModernPreview({ data }: { data: CVData }) {
               {exp.company && (
                 <p className="text-[11px] text-gray-600 font-medium">{exp.company}</p>
               )}
-              {exp.achievements.some((a) => a.trim()) && (
+              {exp.achievements.trim() && (
                 <ul className="mt-1 space-y-0.5 pl-4 list-disc">
                   {exp.achievements
+                    .split("\n")
                     .filter((a) => a.trim())
                     .map((achievement, idx) => (
                       <li key={idx} className="text-gray-700">
-                        {achievement}
+                        {achievement.trim()}
                       </li>
                     ))}
                 </ul>

@@ -78,13 +78,14 @@ export function MinimalistPreview({ data }: { data: CVData }) {
               {exp.company && (
                 <p className="text-[10px] text-gray-500">{exp.company}</p>
               )}
-              {exp.achievements.some((a) => a.trim()) && (
+              {exp.achievements.trim() && (
                 <ul className="mt-1.5 space-y-0.5 pl-4 list-disc">
                   {exp.achievements
+                    .split("\n")
                     .filter((a) => a.trim())
                     .map((achievement, idx) => (
                       <li key={idx} className="text-gray-600 text-[10.5px]">
-                        {achievement}
+                        {achievement.trim()}
                       </li>
                     ))}
                 </ul>
