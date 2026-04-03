@@ -144,7 +144,15 @@ export function ExecutiveDocument({ data }: { data: CVData }) {
         {summary ? (
           <View>
             <Text style={s.sectionTitle}>Professional Summary</Text>
-            <Text style={s.paragraph}>{summary}</Text>
+            {summary.split("\n").map((line, i) =>
+              line.trim() ? (
+                <Text key={i} style={s.paragraph}>
+                  {line}
+                </Text>
+              ) : (
+                <View key={i} style={{ height: 8 }} />
+              )
+            )}
           </View>
         ) : null}
 
