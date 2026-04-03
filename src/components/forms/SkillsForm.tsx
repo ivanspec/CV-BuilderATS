@@ -144,6 +144,15 @@ export function SkillsForm() {
         badge={cvData.languages.length > 0 ? `${cvData.languages.length}` : undefined}
       >
         <div className="space-y-3">
+          <button
+            type="button"
+            onClick={() => dispatch({ type: "ADD_LANGUAGE" })}
+            className="flex items-center gap-2 w-full justify-center rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm font-medium text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
+          >
+            <Plus size={16} />
+            Add Language
+          </button>
+
           {cvData.languages.map((lang) => (
             <LanguageEntry
               key={lang.id}
@@ -159,14 +168,6 @@ export function SkillsForm() {
               }
             />
           ))}
-          <button
-            type="button"
-            onClick={() => dispatch({ type: "ADD_LANGUAGE" })}
-            className="flex items-center gap-2 w-full justify-center rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm font-medium text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
-          >
-            <Plus size={16} />
-            Add Language
-          </button>
         </div>
       </FormSection>
     </>
