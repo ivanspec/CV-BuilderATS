@@ -181,7 +181,17 @@ export function CVProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = loadCVData();
-    dispatch({ type: "LOAD_DATA", payload: saved });
+    // Data Migration: handle achievements array -> string transition
+    const migratedData = {
+      ...saved,
+      experiences: saved.experiences.map((exp: any) => ({
+        ...exp,
+        achievements: Array.isArray(exp.achievements)
+          ? exp.achievements.join("\n")
+          : exp.achievements || "",
+      })),
+    };
+    dispatch({ type: "LOAD_DATA", payload: migratedData });
     setIsHydrated();
   }, []);
 
