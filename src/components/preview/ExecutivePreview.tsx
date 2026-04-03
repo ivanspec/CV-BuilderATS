@@ -1,34 +1,54 @@
 import type { CVData } from "@/types/cv";
 import { formatMonthYear } from "@/lib/date";
+import { Mail, Phone, MapPin, MousePointer2 } from "lucide-react";
 
 export function ExecutivePreview({ data }: { data: CVData }) {
   const { personalInfo, summary, experiences, education, skills, languages } = data;
-
-  const contactParts = [
-    personalInfo.email,
-    personalInfo.phone,
-    personalInfo.location,
-    personalInfo.linkedin,
-  ].filter(Boolean);
 
   return (
     <div
       className="bg-white text-black font-[Georgia,serif] p-8 sm:p-10 text-[11px] leading-[1.4] min-h-[297mm] w-full"
       style={{ maxWidth: "210mm" }}
     >
-      <header className="text-center mb-5 pb-4">
+      <header className="text-center mb-6 pb-2">
         {personalInfo.fullName && (
-          <div className="bg-gray-50 py-3 px-6 -mx-8 sm:-mx-10">
-            <h1 className="text-[26px] font-bold text-gray-900 tracking-wide">
+          <div className="bg-gray-50 py-4 px-6 -mx-8 sm:-mx-10 border-b border-gray-200">
+            <h1 className="text-[28px] font-bold text-gray-900 tracking-wide">
               {personalInfo.fullName}
             </h1>
+            {personalInfo.jobTitle && (
+              <p className="text-[14px] font-medium text-gray-500 mt-1 uppercase tracking-[0.2em]">
+                {personalInfo.jobTitle}
+              </p>
+            )}
           </div>
         )}
-        {contactParts.length > 0 && (
-          <p className="text-[10px] text-gray-600 mt-3">
-            {contactParts.join("  |  ")}
-          </p>
-        )}
+        <div className="flex justify-center flex-wrap gap-x-6 gap-y-2 mt-4 text-[10px] text-gray-600 italic">
+          {personalInfo.phone && (
+            <div className="flex items-center gap-1.5">
+              <Phone size={12} className="text-gray-400" />
+              <span>{personalInfo.phone}</span>
+            </div>
+          )}
+          {personalInfo.email && (
+            <div className="flex items-center gap-1.5">
+              <Mail size={12} className="text-gray-400" />
+              <span>{personalInfo.email}</span>
+            </div>
+          )}
+          {personalInfo.linkedin && (
+            <div className="flex items-center gap-1.5">
+              <MousePointer2 size={12} className="text-gray-400" />
+              <span>{personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "")}</span>
+            </div>
+          )}
+          {personalInfo.location && (
+            <div className="flex items-center gap-1.5">
+              <MapPin size={12} className="text-gray-400" />
+              <span>{personalInfo.location}</span>
+            </div>
+          )}
+        </div>
       </header>
 
       {summary && (

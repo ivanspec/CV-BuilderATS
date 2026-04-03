@@ -5,7 +5,8 @@ import { Svg, Path } from "@react-pdf/renderer";
 interface PdfIconProps {
   size?: number;
   color?: string;
-  style?: Record<string, unknown> | any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  style?: any;
 }
 
 export function PdfPhoneIcon({ size = 10, color = "#000", style }: PdfIconProps) {

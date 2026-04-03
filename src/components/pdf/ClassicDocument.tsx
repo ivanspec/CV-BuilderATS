@@ -9,6 +9,12 @@ import {
 } from "@react-pdf/renderer";
 import type { CVData } from "@/types/cv";
 import { formatMonthYear } from "@/lib/date";
+import {
+  PdfPhoneIcon,
+  PdfMailIcon,
+  PdfMapPinIcon,
+  PdfLinkedInIcon,
+} from "./icons";
 
 const s = StyleSheet.create({
   page: {
@@ -28,11 +34,29 @@ const s = StyleSheet.create({
     letterSpacing: 1.5,
     marginBottom: 4,
   },
-  contactRow: {
-    fontSize: 9,
+  jobTitle: {
+    fontSize: 10,
     textAlign: "center",
+    textTransform: "uppercase",
+    letterSpacing: 2,
+    color: "#666",
+    marginBottom: 8,
+  },
+  contactRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: 10,
+  },
+  contactItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  contactText: {
+    fontSize: 8,
     color: "#555",
-    marginBottom: 12,
   },
   headerDivider: {
     borderBottomWidth: 1,
@@ -69,13 +93,6 @@ const s = StyleSheet.create({
 export function ClassicDocument({ data }: { data: CVData }) {
   const { personalInfo, summary, experiences, education, skills, languages } = data;
 
-  const contactParts = [
-    personalInfo.email,
-    personalInfo.phone,
-    personalInfo.location,
-    personalInfo.linkedin,
-  ].filter(Boolean);
-
   return (
     <Document
       title={`${personalInfo.fullName || "CV"} Resume`}
@@ -85,9 +102,37 @@ export function ClassicDocument({ data }: { data: CVData }) {
         {personalInfo.fullName && (
           <Text style={s.name}>{personalInfo.fullName}</Text>
         )}
-        {contactParts.length > 0 && (
-          <Text style={s.contactRow}>{contactParts.join("  |  ")}</Text>
+        {personalInfo.jobTitle && (
+          <Text style={s.jobTitle}>{personalInfo.jobTitle}</Text>
         )}
+        <View style={s.contactRow}>
+          {personalInfo.phone && (
+            <View style={s.contactItem}>
+              <PdfPhoneIcon size={8} color="#666" />
+              <Text style={s.contactText}>{personalInfo.phone}</Text>
+            </View>
+          )}
+          {personalInfo.email && (
+            <View style={s.contactItem}>
+              <PdfMailIcon size={8} color="#666" />
+              <Text style={s.contactText}>{personalInfo.email}</Text>
+            </View>
+          )}
+          {personalInfo.linkedin && (
+            <View style={s.contactItem}>
+              <PdfLinkedInIcon size={8} color="#666" />
+              <Text style={s.contactText}>
+                {personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, "")}
+              </Text>
+            </View>
+          )}
+          {personalInfo.location && (
+            <View style={s.contactItem}>
+              <PdfMapPinIcon size={8} color="#666" />
+              <Text style={s.contactText}>{personalInfo.location}</Text>
+            </View>
+          )}
+        </View>
         <View style={s.headerDivider} />
 
         {summary ? (
