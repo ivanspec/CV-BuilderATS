@@ -42,6 +42,8 @@ export function PersonalInfoForm() {
       switch (name) {
         case "fullName":
           return value.trim() ? undefined : "Full name is required";
+        case "jobTitle":
+          return value.trim() ? undefined : "Job title is required";
         case "email":
           if (!value.trim()) return "Email is required";
           if (!EMAIL_RE.test(value)) return "Please enter a valid email address";
@@ -75,7 +77,16 @@ export function PersonalInfoForm() {
           onBlur={handleBlur}
           error={errors.fullName}
           required
-          className="sm:col-span-2"
+        />
+        <Input
+          label="Job Title / Role"
+          name="jobTitle"
+          placeholder="Senior QA | SDET"
+          value={personalInfo.jobTitle}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.jobTitle}
+          required
         />
         <Input
           label="Email"
@@ -113,6 +124,7 @@ export function PersonalInfoForm() {
           onBlur={handleBlur}
           error={errors.linkedin}
           hint={!errors.linkedin ? "Full URL to your LinkedIn profile" : undefined}
+          className="sm:col-span-2"
         />
       </div>
     </FormSection>
