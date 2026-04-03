@@ -88,6 +88,15 @@ export function EducationForm() {
       badge={cvData.education.length > 0 ? `${cvData.education.length}` : undefined}
     >
       <div className="space-y-4">
+        <button
+          type="button"
+          onClick={() => dispatch({ type: "ADD_EDUCATION" })}
+          className="flex items-center gap-2 w-full justify-center rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm font-medium text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
+        >
+          <Plus size={16} />
+          Add Education
+        </button>
+
         {cvData.education.map((edu) => (
           <EducationEntry
             key={edu.id}
@@ -103,14 +112,6 @@ export function EducationForm() {
             }
           />
         ))}
-        <button
-          type="button"
-          onClick={() => dispatch({ type: "ADD_EDUCATION" })}
-          className="flex items-center gap-2 w-full justify-center rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm font-medium text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
-        >
-          <Plus size={16} />
-          Add Education
-        </button>
       </div>
     </FormSection>
   );

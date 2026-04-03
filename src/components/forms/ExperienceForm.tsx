@@ -149,6 +149,15 @@ export function ExperienceForm() {
       badge={cvData.experiences.length > 0 ? `${cvData.experiences.length}` : undefined}
     >
       <div className="space-y-4">
+        <button
+          type="button"
+          onClick={() => dispatch({ type: "ADD_EXPERIENCE" })}
+          className="flex items-center gap-2 w-full justify-center rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm font-medium text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
+        >
+          <Plus size={16} />
+          Add Experience
+        </button>
+
         {cvData.experiences.map((exp) => (
           <ExperienceEntry
             key={exp.id}
@@ -164,14 +173,6 @@ export function ExperienceForm() {
             }
           />
         ))}
-        <button
-          type="button"
-          onClick={() => dispatch({ type: "ADD_EXPERIENCE" })}
-          className="flex items-center gap-2 w-full justify-center rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm font-medium text-gray-500 hover:border-blue-400 hover:text-blue-600 hover:bg-blue-50/50 transition-colors"
-        >
-          <Plus size={16} />
-          Add Experience
-        </button>
       </div>
     </FormSection>
   );
