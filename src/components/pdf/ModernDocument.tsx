@@ -16,12 +16,6 @@ import {
   PdfLinkedInIcon,
 } from "./icons";
 
-interface PdfIconProps {
-  size?: number;
-  color?: string;
-  style?: any;
-}
-
 const ACCENT = "#2563EB";
 
 const s = StyleSheet.create({
