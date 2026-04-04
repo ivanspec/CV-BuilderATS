@@ -19,6 +19,13 @@ const VALID_PROFICIENCIES: LanguageProficiency[] = [
 ];
 
 export function normalizeExperience(raw: Partial<Experience>): Experience {
+  let achievements = "";
+  if (typeof raw.achievements === "string") {
+    achievements = raw.achievements;
+  } else if (Array.isArray(raw.achievements)) {
+    achievements = (raw.achievements as any).join("\n");
+  }
+
   return {
     id: typeof raw.id === "string" ? raw.id : crypto.randomUUID(),
     jobTitle: typeof raw.jobTitle === "string" ? raw.jobTitle : "",
@@ -26,9 +33,7 @@ export function normalizeExperience(raw: Partial<Experience>): Experience {
     startDate: typeof raw.startDate === "string" ? raw.startDate : "",
     endDate: typeof raw.endDate === "string" ? raw.endDate : "",
     currentlyWorking: typeof raw.currentlyWorking === "boolean" ? raw.currentlyWorking : false,
-    achievements: Array.isArray(raw.achievements)
-      ? raw.achievements.filter((a): a is string => typeof a === "string")
-      : [""],
+    achievements,
   };
 }
 
@@ -80,9 +85,29 @@ export function normalizeCVData(parsed: Partial<CVData>): CVData {
     education: Array.isArray(parsed.education)
       ? parsed.education.map((e) => normalizeEducation(e as Partial<Education>))
       : [],
-    skills: Array.isArray(parsed.skills)
-      ? parsed.skills.filter((s): s is string => typeof s === "string")
-      : [],
+    skills: (function normalizeSkills() {
+      const rawSkills = parsed.skills as any;
+      // If it's an array (old version)
+      if (Array.isArray(rawSkills)) {
+        return {
+          hard: rawSkills.filter((s) => typeof s === "string"),
+          soft: [],
+          tools: [],
+          visible: { hard: true, soft: true, tools: true },
+        };
+      }
+      // If it's the new object structure
+      return {
+        hard: Array.isArray(rawSkills?.hard) ? rawSkills.hard : [],
+        soft: Array.isArray(rawSkills?.soft) ? rawSkills.soft : [],
+        tools: Array.isArray(rawSkills?.tools) ? rawSkills.tools : [],
+        visible: {
+          hard: rawSkills?.visible?.hard !== false,
+          soft: rawSkills?.visible?.soft !== false,
+          tools: rawSkills?.visible?.tools !== false,
+        },
+      };
+    })(),
     languages: Array.isArray(parsed.languages)
       ? parsed.languages.map((l) => normalizeLanguage(l as Partial<Language>))
       : [],

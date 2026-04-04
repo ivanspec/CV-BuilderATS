@@ -123,12 +123,29 @@ export function ExecutivePreview({ data }: { data: CVData }) {
         </section>
       )}
 
-      {skills.length > 0 && (
+      {(skills.visible.hard || skills.visible.soft || skills.visible.tools) && (
         <section className="mb-4">
           <h2 className="text-[14px] font-bold uppercase text-gray-900 border-b-2 border-gray-800 pb-1 mb-2">
             Skills
           </h2>
-          <p className="text-gray-700">{skills.join(", ")}</p>
+          <div className="space-y-2">
+            {[
+              { label: "Hard Skills", items: skills.hard, show: skills.visible.hard },
+              { label: "Soft Skills", items: skills.soft, show: skills.visible.soft },
+              { label: "Tools", items: skills.tools, show: skills.visible.tools },
+            ]
+              .filter((cat) => cat.show && cat.items.length > 0)
+              .map((cat, i) => (
+                <div key={i}>
+                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-tight">
+                    {cat.label}
+                  </p>
+                  <p className="text-gray-700 leading-snug">
+                    {cat.items.join(", ")}
+                  </p>
+                </div>
+              ))}
+          </div>
         </section>
       )}
 
