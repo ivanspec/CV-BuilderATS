@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import * as path from 'path';
 import { AppPage } from '../page-objects/app.page';
 import { TEST_DATA, LONG_SUMMARIES, COMPLEX_TEST_DATA } from '../fixtures/cv-data';
 
@@ -105,5 +106,36 @@ test.describe('CV Builder P0 Test Cases', () => {
     for (const skill of COMPLEX_TEST_DATA.skills) {
       await expect(app.preview.container).toContainText(skill.name);
     }
+  });
+
+  test('TC-P0-05: Data Import - Load CV from JSON file', async ({ page }) => {
+    const importFilePath = path.resolve(__dirname, '../fixtures/test-cv.json');
+    
+    // 1. Import the test CV file
+    await app.importData(importFilePath);
+
+    // 2. Verify that the UI reflects the imported data
+    await expect(app.personalInfo.fullNameInput).toHaveValue('Imported User');
+    await expect(app.preview.container).toContainText('Imported User');
+    await expect(app.preview.container).toContainText('This data was imported from a JSON file.');
+    await expect(app.preview.container).toContainText('Imported Skill');
+  });
+
+  test('TC-P0-06: Data Export - Save CV to JSON file', async ({ page }) => {
+    // 1. Fill some data to enable export
+    await app.personalInfo.fill(TEST_DATA.personal);
+    
+    // 2. Export the data and verify download
+    const download = await app.exportData();
+    expect(download.suggestedFilename()).toMatch(/\.json$/i);
+  });
+
+  test('TC-P0-07: Download PDF - Generate and save PDF', async ({ page }) => {
+    // 1. Fill personal info (required to enable PDF download)
+    await app.personalInfo.fill(TEST_DATA.personal);
+    
+    // 2. Trigger PDF download and verify
+    const download = await app.downloadPDF();
+    expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
   });
 });
