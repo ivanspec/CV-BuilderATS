@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-04-04T10:00:00.000Z",
+  "data": {
+    "templateId": "modern",
+    "personalInfo": {
+      "fullName": "Imported User",
+      "jobTitle": "Imported Role",
+      "email": "imported@example.com",
+      "phone": "555-0199",
+      "location": "Cloud City",
+      "linkedin": "https://linkedin.com/in/imported"
+    },
+    "summary": "This data was imported from a JSON file.",
+    "experiences": [],
+    "education": [],
+    "skills": {
+      "hard": ["Imported Skill"],
+      "soft": [],
+      "tools": [],
+      "visible": { "hard": true, "soft": true, "tools": true }
+    },
+    "languages": []
+  }
+}

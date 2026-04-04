@@ -32,4 +32,32 @@ export class AppPage {
   async reload() {
     await this.page.reload();
   }
+
+  async importData(filePath: string) {
+    const dialogPromise = this.page.waitForEvent('dialog');
+    const fileChooserPromise = this.page.waitForEvent('filechooser');
+    
+    await this.page.getByTestId('import-button').click();
+    
+    const fileChooser = await fileChooserPromise;
+    await fileChooser.setFiles(filePath);
+    
+    const dialog = await dialogPromise;
+    await dialog.accept();
+
+    // Give it a moment to update the state
+    await this.page.waitForTimeout(500);
+  }
+
+  async exportData() {
+    const downloadPromise = this.page.waitForEvent('download');
+    await this.page.getByTestId('export-button').click();
+    return await downloadPromise;
+  }
+
+  async downloadPDF() {
+    const downloadPromise = this.page.waitForEvent('download');
+    await this.page.getByTestId('download-pdf-button').click();
+    return await downloadPromise;
+  }
 }
