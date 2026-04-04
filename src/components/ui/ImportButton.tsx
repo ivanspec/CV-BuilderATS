@@ -63,12 +63,14 @@ export function ImportButton() {
         className="hidden"
         aria-hidden="true"
         tabIndex={-1}
+        data-testid="import-input"
       />
       <button
         type="button"
         onClick={handleClick}
         className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-colors"
         aria-label="Import CV data from JSON file"
+        data-testid="import-button"
       >
         <Download size={14} />
         <span className="hidden sm:inline">Import</span>

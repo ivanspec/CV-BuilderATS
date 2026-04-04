@@ -66,7 +66,11 @@ export function PersonalInfoForm() {
   }
 
   return (
-    <FormSection title="Personal Information" icon={<User size={18} />}>
+    <FormSection
+      title="Personal Information"
+      icon={<User size={18} />}
+      dataTestId="personal-info-section"
+    >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input
           label="Full Name"
@@ -77,6 +81,7 @@ export function PersonalInfoForm() {
           onBlur={handleBlur}
           error={errors.fullName}
           required
+          data-testid="personal-info-full-name-input"
         />
         <Input
           label="Job Title / Role"
@@ -87,6 +92,7 @@ export function PersonalInfoForm() {
           onBlur={handleBlur}
           error={errors.jobTitle}
           required
+          data-testid="personal-info-job-title-input"
         />
         <Input
           label="Email"
@@ -98,6 +104,7 @@ export function PersonalInfoForm() {
           onBlur={handleBlur}
           error={errors.email}
           required
+          data-testid="personal-info-email-input"
         />
         <Input
           label="Phone"
@@ -106,6 +113,7 @@ export function PersonalInfoForm() {
           placeholder="+62 812 3456 7890"
           value={personalInfo.phone}
           onChange={handleChange}
+          data-testid="personal-info-phone-input"
         />
         <Input
           label="Location"
@@ -113,6 +121,7 @@ export function PersonalInfoForm() {
           placeholder="Jakarta, Indonesia"
           value={personalInfo.location}
           onChange={handleChange}
+          data-testid="personal-info-location-input"
         />
         <Input
           label="LinkedIn"
@@ -125,6 +134,7 @@ export function PersonalInfoForm() {
           error={errors.linkedin}
           hint={!errors.linkedin ? "Full URL to your LinkedIn profile" : undefined}
           className="sm:col-span-2"
+          data-testid="personal-info-linkedin-input"
         />
       </div>
     </FormSection>

@@ -9,6 +9,7 @@ interface FormSectionProps {
   children: ReactNode;
   defaultOpen?: boolean;
   badge?: string;
+  dataTestId?: string;
 }
 
 export function FormSection({
@@ -17,11 +18,15 @@ export function FormSection({
   children,
   defaultOpen = true,
   badge,
+  dataTestId,
 }: FormSectionProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <fieldset className="border border-gray-200 rounded-xl bg-white overflow-hidden">
+    <fieldset
+      className="border border-gray-200 rounded-xl bg-white overflow-hidden"
+      data-testid={dataTestId}
+    >
       <legend className="sr-only">{title}</legend>
       <button
         type="button"
