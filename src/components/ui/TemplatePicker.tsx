@@ -17,7 +17,10 @@ export function TemplatePicker() {
   const current = cvData.templateId;
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+    <div
+      className="rounded-xl border border-gray-200 bg-white overflow-hidden"
+      data-testid="template-picker"
+    >
       <button
         type="button"
         className="w-full flex items-center gap-2 px-4 py-3 text-left"
@@ -35,6 +38,7 @@ export function TemplatePicker() {
               key={t.id}
               type="button"
               onClick={() => dispatch({ type: "SET_TEMPLATE", payload: t.id })}
+              data-testid={`template-option-${t.id}`}
               className={`group relative flex flex-col items-center rounded-lg border-2 p-3 transition-all text-center ${
                 isActive
                   ? "border-blue-600 bg-blue-50"

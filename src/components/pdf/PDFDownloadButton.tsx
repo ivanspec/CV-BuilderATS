@@ -58,6 +58,7 @@ export function PDFDownloadButton() {
         type="button"
         onClick={handleDownload}
         disabled={isDisabled || isGenerating}
+        data-testid="download-pdf-button"
         className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
         aria-label={isDisabled ? "Enter your name first to enable PDF download" : "Download CV as PDF"}
       >

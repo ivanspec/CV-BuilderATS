@@ -21,7 +21,9 @@ function hasContent(data: CVData): boolean {
     data.summary ||
     data.experiences.length > 0 ||
     data.education.length > 0 ||
-    data.skills.length > 0 ||
+    data.skills.hard.length > 0 ||
+    data.skills.soft.length > 0 ||
+    data.skills.tools.length > 0 ||
     data.languages.some((l) => l.name.trim())
   );
 }
@@ -31,7 +33,10 @@ export function CVPreview() {
 
   if (!hasContent(cvData)) {
     return (
-      <div className="flex items-center justify-center h-full text-gray-400 text-sm text-center p-8">
+      <div
+        className="flex items-center justify-center h-full text-gray-400 text-sm text-center p-8"
+        data-testid="cv-preview-empty-state"
+      >
         <div>
           <p className="text-lg font-medium text-gray-300 mb-2">
             Your CV preview will appear here
@@ -43,5 +48,9 @@ export function CVPreview() {
   }
 
   const Preview = PREVIEW_MAP[cvData.templateId] ?? ClassicPreview;
-  return <Preview data={cvData} />;
+  return (
+    <div data-testid="cv-preview-container">
+      <Preview data={cvData} />
+    </div>
+  );
 }

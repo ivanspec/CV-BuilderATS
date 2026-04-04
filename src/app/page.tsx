@@ -44,6 +44,7 @@ function Header() {
                 handleClearAll();
               }
             }}
+            data-testid="clear-all-button"
             className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-gray-600 hover:text-red-600 hover:bg-red-50 transition-colors"
           >
             <RotateCcw size={14} />
@@ -68,6 +69,7 @@ function MobileTabBar({
       <button
         type="button"
         onClick={() => onTabChange("form")}
+        data-testid="mobile-tab-form"
         className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium transition-colors ${
           activeTab === "form"
             ? "text-blue-600 border-b-2 border-blue-600"
@@ -80,6 +82,7 @@ function MobileTabBar({
       <button
         type="button"
         onClick={() => onTabChange("preview")}
+        data-testid="mobile-tab-preview"
         className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium transition-colors ${
           activeTab === "preview"
             ? "text-blue-600 border-b-2 border-blue-600"
