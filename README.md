@@ -1,4 +1,4 @@
-# CV Builder
+# CV_Builder_ATS
 
 [![Playwright Tests](https://github.com/ivanspec/cv_builder/actions/workflows/playwright.yml/badge.svg)](https://github.com/ivanspec/cv_builder/actions/workflows/playwright.yml)
 
