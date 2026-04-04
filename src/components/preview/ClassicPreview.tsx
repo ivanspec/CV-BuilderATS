@@ -121,12 +121,25 @@ export function ClassicPreview({ data }: { data: CVData }) {
         </section>
       )}
 
-      {skills.length > 0 && (
+      {(skills.visible.hard || skills.visible.soft || skills.visible.tools) && (
         <section className="mb-4">
           <h2 className="text-[13px] font-bold uppercase tracking-wider text-gray-900 border-b border-gray-400 pb-1 mb-2">
             Skills
           </h2>
-          <p className="text-gray-800">{skills.join(", ")}</p>
+          <div className="space-y-2">
+            {[
+              { label: "Hard Skills", items: skills.hard, show: skills.visible.hard },
+              { label: "Soft Skills", items: skills.soft, show: skills.visible.soft },
+              { label: "Tools", items: skills.tools, show: skills.visible.tools },
+            ]
+              .filter((cat) => cat.show && cat.items.length > 0)
+              .map((cat, i) => (
+                <div key={i} className="flex gap-2">
+                  <span className="font-bold text-gray-700 min-w-20">{cat.label}:</span>
+                  <span className="text-gray-800">{cat.items.join(", ")}</span>
+                </div>
+              ))}
+          </div>
         </section>
       )}
 

@@ -189,10 +189,23 @@ export function MinimalistDocument({ data }: { data: CVData }) {
           </View>
         )}
 
-        {skills.length > 0 && (
+        {(skills.visible.hard || skills.visible.soft || skills.visible.tools) && (
           <View>
             <Text style={s.sectionTitle}>Skills</Text>
-            <Text style={s.paragraph}>{skills.join("  ·  ")}</Text>
+            {[
+              { label: "Hard Skills", items: skills.hard, show: skills.visible.hard },
+              { label: "Soft Skills", items: skills.soft, show: skills.visible.soft },
+              { label: "Tools", items: skills.tools, show: skills.visible.tools },
+            ]
+              .filter((cat) => cat.show && cat.items.length > 0)
+              .map((cat, i) => (
+                <View key={i} style={{ marginBottom: 6 }}>
+                  <Text style={{ fontSize: 8, color: "#9ca3af", textTransform: "uppercase", marginBottom: 2, letterSpacing: 1 }}>
+                    {cat.label}
+                  </Text>
+                  <Text style={s.paragraph}>{cat.items.join("  ·  ")}</Text>
+                </View>
+              ))}
           </View>
         )}
 

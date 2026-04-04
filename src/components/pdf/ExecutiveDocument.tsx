@@ -202,10 +202,27 @@ export function ExecutiveDocument({ data }: { data: CVData }) {
           </View>
         )}
 
-        {skills.length > 0 && (
+        {(skills.visible.hard || skills.visible.soft || skills.visible.tools) && (
           <View>
             <Text style={s.sectionTitle}>Skills</Text>
-            <Text style={s.paragraph}>{skills.join(", ")}</Text>
+            <View style={{ gap: 4 }}>
+              {[
+                { label: "Hard Skills", items: skills.hard, show: skills.visible.hard },
+                { label: "Soft Skills", items: skills.soft, show: skills.visible.soft },
+                { label: "Tools", items: skills.tools, show: skills.visible.tools },
+              ]
+                .filter((cat) => cat.show && cat.items.length > 0)
+                .map((cat, i) => (
+                  <View key={i} style={{ marginBottom: 4 }}>
+                    <Text style={{ fontSize: 7, fontWeight: "bold", color: "#6b7280", textTransform: "uppercase", marginBottom: 1 }}>
+                      {cat.label}
+                    </Text>
+                    <Text style={[s.paragraph, { color: "#374151" }]}>
+                      {cat.items.join(", ")}
+                    </Text>
+                  </View>
+                ))}
+            </View>
           </View>
         )}
 

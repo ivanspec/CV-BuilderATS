@@ -127,20 +127,35 @@ export function ModernPreview({ data }: { data: CVData }) {
         </section>
       )}
 
-      {skills.length > 0 && (
+      {(skills.visible.hard || skills.visible.soft || skills.visible.tools) && (
         <section className="mb-4">
           <h2 className="text-[13px] font-bold uppercase tracking-wider text-blue-600 mb-2">
             Skills
           </h2>
-          <div className="flex flex-wrap gap-1.5">
-            {skills.map((skill) => (
-              <span
-                key={skill}
-                className="text-[10px] px-2 py-0.5 bg-gray-100 text-gray-700 rounded"
-              >
-                {skill}
-              </span>
-            ))}
+          <div className="space-y-3">
+            {[
+              { label: "Hard Skills", items: skills.hard, show: skills.visible.hard },
+              { label: "Soft Skills", items: skills.soft, show: skills.visible.soft },
+              { label: "Tools", items: skills.tools, show: skills.visible.tools },
+            ]
+              .filter((cat) => cat.show && cat.items.length > 0)
+              .map((cat, i) => (
+                <div key={i}>
+                  <p className="text-[9px] font-bold text-gray-400 uppercase mb-1.5 tracking-tight">
+                    {cat.label}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {cat.items.map((skill) => (
+                      <span
+                        key={skill}
+                        className="text-[10px] px-2 py-0.5 bg-gray-100 text-gray-700 rounded"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
           </div>
         </section>
       )}

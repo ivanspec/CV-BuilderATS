@@ -121,12 +121,27 @@ export function MinimalistPreview({ data }: { data: CVData }) {
         </section>
       )}
 
-      {skills.length > 0 && (
+      {(skills.visible.hard || skills.visible.soft || skills.visible.tools) && (
         <section className="mb-6">
           <h2 className="text-[11px] uppercase tracking-[0.15em] text-gray-400 mb-3">
             Skills
           </h2>
-          <p className="text-gray-600">{skills.join("  ·  ")}</p>
+          <div className="space-y-4">
+            {[
+              { label: "Hard Skills", items: skills.hard, show: skills.visible.hard },
+              { label: "Soft Skills", items: skills.soft, show: skills.visible.soft },
+              { label: "Tools", items: skills.tools, show: skills.visible.tools },
+            ]
+              .filter((cat) => cat.show && cat.items.length > 0)
+              .map((cat, i) => (
+                <div key={i}>
+                  <p className="text-[9px] text-gray-400 uppercase tracking-widest mb-1.5 font-light">
+                    {cat.label}
+                  </p>
+                  <p className="text-gray-600">{cat.items.join("  ·  ")}</p>
+                </div>
+              ))}
+          </div>
         </section>
       )}
 

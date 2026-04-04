@@ -218,14 +218,27 @@ export function ModernDocument({ data }: { data: CVData }) {
           </View>
         )}
 
-        {skills.length > 0 && (
+        {(skills.visible.hard || skills.visible.soft || skills.visible.tools) && (
           <View>
             <Text style={s.sectionTitle}>Skills</Text>
-            <View style={s.skillsRow}>
-              {skills.map((skill) => (
-                <Text key={skill} style={s.skillChip}>{skill}</Text>
+            {[
+              { label: "Hard Skills", items: skills.hard, show: skills.visible.hard },
+              { label: "Soft Skills", items: skills.soft, show: skills.visible.soft },
+              { label: "Tools", items: skills.tools, show: skills.visible.tools },
+            ]
+              .filter((cat) => cat.show && cat.items.length > 0)
+              .map((cat, i) => (
+                <View key={i} style={{ marginBottom: 6 }}>
+                  <Text style={{ fontSize: 7, fontWeight: "bold", color: "#666", textTransform: "uppercase", marginBottom: 2 }}>
+                    {cat.label}
+                  </Text>
+                  <View style={s.skillsRow}>
+                    {cat.items.map((skill, idx) => (
+                      <Text key={idx} style={s.skillChip}>{skill}</Text>
+                    ))}
+                  </View>
+                </View>
               ))}
-            </View>
           </View>
         )}
 

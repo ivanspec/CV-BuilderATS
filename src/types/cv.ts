@@ -41,6 +41,17 @@ export interface Language {
 
 export type TemplateId = "classic" | "modern" | "minimalist" | "executive";
 
+export interface Skills {
+  hard: string[];
+  soft: string[];
+  tools: string[];
+  visible: {
+    hard: boolean;
+    soft: boolean;
+    tools: boolean;
+  };
+}
+
 export const TEMPLATE_IDS: TemplateId[] = [
   "classic",
   "modern",
@@ -53,7 +64,7 @@ export interface CVData {
   summary: string;
   experiences: Experience[];
   education: Education[];
-  skills: string[];
+  skills: Skills;
   languages: Language[];
   templateId: TemplateId;
 }
@@ -78,7 +89,16 @@ export const INITIAL_CV_DATA: CVData = {
   summary: "",
   experiences: [],
   education: [],
-  skills: [],
+  skills: {
+    hard: [],
+    soft: [],
+    tools: [],
+    visible: {
+      hard: true,
+      soft: true,
+      tools: true,
+    },
+  },
   languages: [],
   templateId: "classic",
 };
