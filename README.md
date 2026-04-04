@@ -1,6 +1,7 @@
 # CV Builder
 
 [![Playwright Tests](https://github.com/ivanspec/cv_builder/actions/workflows/playwright.yml/badge.svg)](https://github.com/ivanspec/cv_builder/actions/workflows/playwright.yml)
+
 A modern CV/Resume builder application built with [Next.js](https://nextjs.org), [React](https://react.dev), and [Tailwind CSS](https://tailwindcss.com).
 
 ## 📋 Requirements
