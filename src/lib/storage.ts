@@ -23,7 +23,7 @@ export function normalizeExperience(raw: Partial<Experience>): Experience {
   if (typeof raw.achievements === "string") {
     achievements = raw.achievements;
   } else if (Array.isArray(raw.achievements)) {
-    achievements = (raw.achievements as any).join("\n");
+    achievements = (raw.achievements as unknown[]).filter((a): a is string => typeof a === "string").join("\n");
   }
 
   return {
@@ -51,7 +51,7 @@ export function normalizeEducation(raw: Partial<Education>): Education {
 export function normalizeLanguage(raw: Partial<Language>): Language {
   const proficiency =
     typeof raw.proficiency === "string" &&
-    VALID_PROFICIENCIES.includes(raw.proficiency as LanguageProficiency)
+      VALID_PROFICIENCIES.includes(raw.proficiency as LanguageProficiency)
       ? (raw.proficiency as LanguageProficiency)
       : "Intermediate";
 
@@ -86,25 +86,26 @@ export function normalizeCVData(parsed: Partial<CVData>): CVData {
       ? parsed.education.map((e) => normalizeEducation(e as Partial<Education>))
       : [],
     skills: (function normalizeSkills() {
-      const rawSkills = parsed.skills as any;
+      const rawSkills = parsed.skills as unknown;
       // If it's an array (old version)
       if (Array.isArray(rawSkills)) {
         return {
-          hard: rawSkills.filter((s) => typeof s === "string"),
+          hard: rawSkills.filter((s): s is string => typeof s === "string"),
           soft: [],
           tools: [],
           visible: { hard: true, soft: true, tools: true },
         };
       }
       // If it's the new object structure
+      const skillObj = rawSkills as Record<string, unknown> | null;
       return {
-        hard: Array.isArray(rawSkills?.hard) ? rawSkills.hard : [],
-        soft: Array.isArray(rawSkills?.soft) ? rawSkills.soft : [],
-        tools: Array.isArray(rawSkills?.tools) ? rawSkills.tools : [],
+        hard: Array.isArray(skillObj?.hard) ? (skillObj!.hard as unknown[]).filter((s): s is string => typeof s === "string") : [],
+        soft: Array.isArray(skillObj?.soft) ? (skillObj!.soft as unknown[]).filter((s): s is string => typeof s === "string") : [],
+        tools: Array.isArray(skillObj?.tools) ? (skillObj!.tools as unknown[]).filter((s): s is string => typeof s === "string") : [],
         visible: {
-          hard: rawSkills?.visible?.hard !== false,
-          soft: rawSkills?.visible?.soft !== false,
-          tools: rawSkills?.visible?.tools !== false,
+          hard: (skillObj?.visible as Record<string, boolean> | undefined)?.hard !== false,
+          soft: (skillObj?.visible as Record<string, boolean> | undefined)?.soft !== false,
+          tools: (skillObj?.visible as Record<string, boolean> | undefined)?.tools !== false,
         },
       };
     })(),

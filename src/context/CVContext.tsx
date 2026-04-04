@@ -30,24 +30,24 @@ type CVAction =
   | { type: "SET_SUMMARY"; payload: string }
   | { type: "ADD_EXPERIENCE" }
   | {
-      type: "UPDATE_EXPERIENCE";
-      payload: { id: string; data: Partial<Experience> };
-    }
+    type: "UPDATE_EXPERIENCE";
+    payload: { id: string; data: Partial<Experience> };
+  }
   | { type: "REMOVE_EXPERIENCE"; payload: string }
   | { type: "ADD_EDUCATION" }
   | {
-      type: "UPDATE_EDUCATION";
-      payload: { id: string; data: Partial<Education> };
-    }
+    type: "UPDATE_EDUCATION";
+    payload: { id: string; data: Partial<Education> };
+  }
   | { type: "REMOVE_EDUCATION"; payload: string }
   | { type: "ADD_SKILL"; payload: { category: "hard" | "soft" | "tools"; skill: string } }
   | { type: "REMOVE_SKILL"; payload: { category: "hard" | "soft" | "tools"; skill: string } }
   | { type: "TOGGLE_SKILLS_VISIBILITY"; payload: "hard" | "soft" | "tools" }
   | { type: "ADD_LANGUAGE" }
   | {
-      type: "UPDATE_LANGUAGE";
-      payload: { id: string; data: Partial<Language> };
-    }
+    type: "UPDATE_LANGUAGE";
+    payload: { id: string; data: Partial<Language> };
+  }
   | { type: "REMOVE_LANGUAGE"; payload: string }
   | { type: "SET_TEMPLATE"; payload: TemplateId }
   | { type: "LOAD_DATA"; payload: CVData }
@@ -206,39 +206,7 @@ export function CVProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = loadCVData();
-    // Data Migration: handle achievements array -> string transition
-    const migratedData = {
-      ...saved,
-      experiences: saved.experiences.map((exp: any) => ({
-        ...exp,
-        achievements: Array.isArray(exp.achievements)
-          ? exp.achievements.join("\n")
-          : exp.achievements || "",
-      })),
-      skills: (function normalizeSkills() {
-        // Handle old array format
-        if (Array.isArray(saved.skills)) {
-          return {
-            hard: saved.skills,
-            soft: [],
-            tools: [],
-            visible: { hard: true, soft: true, tools: true },
-          };
-        }
-        // Handle missing nested objects (safety)
-        return {
-          hard: Array.isArray(saved.skills?.hard) ? saved.skills.hard : [],
-          soft: Array.isArray(saved.skills?.soft) ? saved.skills.soft : [],
-          tools: Array.isArray(saved.skills?.tools) ? saved.skills.tools : [],
-          visible: {
-            hard: saved.skills?.visible?.hard !== false,
-            soft: saved.skills?.visible?.soft !== false,
-            tools: saved.skills?.visible?.tools !== false,
-          },
-        };
-      })(),
-    };
-    dispatch({ type: "LOAD_DATA", payload: migratedData });
+    dispatch({ type: "LOAD_DATA", payload: saved });
     setIsHydrated();
   }, []);
 

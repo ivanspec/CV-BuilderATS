@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import * as path from 'path';
+import * as fs from 'fs';
 import { AppPage } from '../page-objects/app.page';
 import { TEST_DATA, LONG_SUMMARIES, COMPLEX_TEST_DATA } from '../fixtures/cv-data';
 
@@ -16,7 +17,7 @@ test.describe('CV Builder P0 Test Cases', () => {
     await page.reload();
   });
 
-  test('TC-P0-01: E2E Happy Path - Complete CV Generation', async ({ page }) => {
+  test('TC-P0-01: E2E Happy Path - Complete CV Generation', async () => {
     // 1. Fill Personal Information
     await app.personalInfo.fill(TEST_DATA.personal);
 
@@ -44,7 +45,7 @@ test.describe('CV Builder P0 Test Cases', () => {
     await expect(app.preview.container).toContainText(TEST_DATA.skill);
   });
 
-  test('TC-P0-02: Form State Persistence (Local Storage)', async ({ page }) => {
+  test('TC-P0-02: Form State Persistence (Local Storage)', async () => {
     const fullName = 'Jane Doe';
 
     // 1. Fill Personal Information
@@ -57,7 +58,7 @@ test.describe('CV Builder P0 Test Cases', () => {
     await expect(app.personalInfo.fullNameInput).toHaveValue(fullName);
   });
 
-  test('TC-P0-03: Skills Visibility Toggle', async ({ page }) => {
+  test('TC-P0-03: Skills Visibility Toggle', async () => {
     const skillName = 'Tailwind CSS';
 
     // 1. Add a skill
@@ -81,9 +82,9 @@ test.describe('CV Builder P0 Test Cases', () => {
     await expect(app.preview.container).toContainText(skillName);
   });
 
-  test('TC-P0-04: Complex Data Entry - Large Summary, Multiple Experiences and Skills', async ({ page }) => {
+  test('TC-P0-04: Complex Data Entry - Large Summary, Multiple Experiences and Skills', async () => {
     const longSummary = `${LONG_SUMMARIES.block1}\n${LONG_SUMMARIES.block2}\n${LONG_SUMMARIES.block3}`;
-    
+
     // 1. Fill Large Summary
     await app.personalInfo.fill(TEST_DATA.personal);
     await app.summary.fill(longSummary);
@@ -108,9 +109,9 @@ test.describe('CV Builder P0 Test Cases', () => {
     }
   });
 
-  test('TC-P0-05: Data Import - Load CV from JSON file', async ({ page }) => {
+  test('TC-P0-05: Data Import - Load CV from JSON file', async () => {
     const importFilePath = path.resolve(__dirname, '../fixtures/test-cv.json');
-    
+
     // 1. Import the test CV file
     await app.importData(importFilePath);
 
@@ -121,21 +122,38 @@ test.describe('CV Builder P0 Test Cases', () => {
     await expect(app.preview.container).toContainText('Imported Skill');
   });
 
-  test('TC-P0-06: Data Export - Save CV to JSON file', async ({ page }) => {
+  test('TC-P0-06: Data Export - Save CV to JSON file', async () => {
     // 1. Fill some data to enable export
     await app.personalInfo.fill(TEST_DATA.personal);
-    
+
     // 2. Export the data and verify download
     const download = await app.exportData();
     expect(download.suggestedFilename()).toMatch(/\.json$/i);
+
+    // 3. Verify file content
+    const filePath = await download.path();
+    expect(filePath).not.toBeNull();
+
+    const fileContent = fs.readFileSync(filePath!, 'utf-8');
+    const jsonData = JSON.parse(fileContent);
+    // Deep verification: Ensure the data in JSON matches what we filled
+    expect(jsonData.data.personalInfo.fullName).toBe(TEST_DATA.personal.fullName);
+    expect(jsonData.data.personalInfo.jobTitle).toBe(TEST_DATA.personal.jobTitle);
   });
 
-  test('TC-P0-07: Download PDF - Generate and save PDF', async ({ page }) => {
+  test('TC-P0-07: Download PDF - Generate and save PDF', async () => {
     // 1. Fill personal info (required to enable PDF download)
     await app.personalInfo.fill(TEST_DATA.personal);
-    
+
     // 2. Trigger PDF download and verify
     const download = await app.downloadPDF();
     expect(download.suggestedFilename()).toMatch(/\.pdf$/i);
+
+    // 3. Verify file is not empty (binary check)
+    const filePath = await download.path();
+    expect(filePath).not.toBeNull();
+
+    const stats = fs.statSync(filePath!);
+    expect(stats.size).toBeGreaterThan(0); // Ensure PDF is not a 0-byte file
   });
 });
