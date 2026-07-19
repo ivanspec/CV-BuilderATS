@@ -26,7 +26,7 @@ export class AppPage {
   }
 
   async goto() {
-    await this.page.goto('/');
+    await this.page.goto('/builder');
   }
 
   async reload() {
